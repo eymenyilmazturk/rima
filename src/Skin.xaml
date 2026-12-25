@@ -1,0 +1,99 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style x:Key="IcoFocus">
+    <Setter Property="Control.Template"><Setter.Value><ControlTemplate>
+      <Rectangle Margin="1" RadiusX="10" RadiusY="10" Stroke="White" StrokeThickness="1.5"/>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+
+  <!-- Icon button. Tag="on" means it is switched on. -->
+  <Style x:Key="Ico" TargetType="Button">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource IcoFocus}"/>
+    <Setter Property="Foreground" Value="#E6FFFFFF"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+      <Grid Background="Transparent" RenderTransformOrigin=".5,.5">
+        <Grid.RenderTransform><ScaleTransform x:Name="S"/></Grid.RenderTransform>
+        <Border x:Name="B" CornerRadius="10" Background="White" Opacity="0"/>
+        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+        <Trigger Property="Tag" Value="on"><Setter TargetName="B" Property="Opacity" Value=".22"/><Setter Property="Foreground" Value="White"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value=".16"/><Setter Property="Foreground" Value="White"/></Trigger>
+        <MultiTrigger><MultiTrigger.Conditions><Condition Property="Tag" Value="on"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions><Setter TargetName="B" Property="Opacity" Value=".32"/></MultiTrigger>
+        <Trigger Property="IsPressed" Value="True">
+          <Trigger.EnterActions><BeginStoryboard><Storyboard>
+            <DoubleAnimation Storyboard.TargetName="S" Storyboard.TargetProperty="ScaleX" To=".88" Duration="0:0:0.07"/>
+            <DoubleAnimation Storyboard.TargetName="S" Storyboard.TargetProperty="ScaleY" To=".88" Duration="0:0:0.07"/>
+          </Storyboard></BeginStoryboard></Trigger.EnterActions>
+          <Trigger.ExitActions><BeginStoryboard><Storyboard>
+            <DoubleAnimation Storyboard.TargetName="S" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="S" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+          </Storyboard></BeginStoryboard></Trigger.ExitActions>
+        </Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".35"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+
+  <!-- Playback buttons: opaque icons, so fill and outline don't show separately -->
+  <Style x:Key="IcoPlay" TargetType="Button">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource IcoFocus}"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+      <Grid Background="Transparent" RenderTransformOrigin=".5,.5">
+        <Grid.RenderTransform><ScaleTransform x:Name="S"/></Grid.RenderTransform>
+        <Border x:Name="B" CornerRadius="10" Background="White" Opacity="0"/>
+        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+        <Trigger Property="Tag" Value="on"><Setter TargetName="B" Property="Opacity" Value=".22"/><Setter Property="Foreground" Value="White"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value=".16"/><Setter Property="Foreground" Value="White"/></Trigger>
+        <MultiTrigger><MultiTrigger.Conditions><Condition Property="Tag" Value="on"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions><Setter TargetName="B" Property="Opacity" Value=".32"/></MultiTrigger>
+        <Trigger Property="IsPressed" Value="True">
+          <Trigger.EnterActions><BeginStoryboard><Storyboard>
+            <DoubleAnimation Storyboard.TargetName="S" Storyboard.TargetProperty="ScaleX" To=".88" Duration="0:0:0.07"/>
+            <DoubleAnimation Storyboard.TargetName="S" Storyboard.TargetProperty="ScaleY" To=".88" Duration="0:0:0.07"/>
+          </Storyboard></BeginStoryboard></Trigger.EnterActions>
+          <Trigger.ExitActions><BeginStoryboard><Storyboard>
+            <DoubleAnimation Storyboard.TargetName="S" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="S" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+          </Storyboard></BeginStoryboard></Trigger.ExitActions>
+        </Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".35"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+
+  <!-- Position and volume bar: thicker under the mouse. -->
+  <Style x:Key="BarFill" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False"/><Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="White"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="BarEmpty" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False"/><Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Bar" TargetType="Slider">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource IcoFocus}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+      <Grid Height="22" Background="Transparent">
+        <Grid x:Name="G" Height="6" Opacity=".85" VerticalAlignment="Center">
+          <Grid.OpacityMask><VisualBrush><VisualBrush.Visual><Border CornerRadius="4" Background="Black" Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" Height="{Binding ActualHeight, ElementName=G}"/></VisualBrush.Visual></VisualBrush></Grid.OpacityMask>
+          <Border Background="#4DFFFFFF"/>
+          <Track x:Name="PART_Track">
+            <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource BarFill}"/></Track.DecreaseRepeatButton>
+            <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource BarEmpty}"/></Track.IncreaseRepeatButton>
+            <Track.Thumb><Thumb Width="0" Focusable="False"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+          </Track>
+        </Grid>
+      </Grid>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="G" Property="Height" Value="10"/><Setter TargetName="G" Property="Opacity" Value="1"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+
+  <Style TargetType="ToolTip">
+    <Setter Property="Background" Value="#2A2C30"/><Setter Property="Foreground" Value="#F0EEEA"/><Setter Property="FontSize" Value="12"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToolTip"><Border CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="#43464C" BorderThickness="1" Padding="8,4"><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter>
+  </Style>
+</ResourceDictionary>
